@@ -16,6 +16,7 @@ On a remote code-server, in-editor preview extensions that iframe `http://127.0.
 .
 ├── index.html                     # Homepage and section layout
 ├── tasks.html                     # Task catalog: filters, instruction and full video per task
+├── leaderboard.html               # Full leaderboard: paper rows plus verified community submissions, and how to submit
 ├── README.md                      # This collaboration guide
 ├── .nojekyll                      # Plain static GitHub Pages site
 ├── data/
@@ -26,6 +27,7 @@ On a remote code-server, in-editor preview extensions that iframe `http://127.0.
     ├── js/
     │   ├── app.js                 # Homepage: gallery, featured scene and leaderboard
     │   ├── tasks.js               # tasks.html: catalog filters, search and task dialog
+    │   ├── leaderboard.js         # leaderboard.html: merges paper rows with data/leaderboard.jsonl of roboclockai/leaderboard
     │   ├── real-robot.js          # Real-robot section rendering
     │   └── site-config.js         # Authors, affiliations and future resource links
     ├── branding/                  # Official wordmark and favicon

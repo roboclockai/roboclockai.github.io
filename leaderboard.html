@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The full RoboClock leaderboard: results from the paper and verified community submissions, scored under inference latency, and how to submit.">
+  <meta name="theme-color" content="#E94F19">
+  <title>Leaderboard · RoboClock</title>
+  <link rel="icon" href="assets/branding/roboclock-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=202612181400">
+  <script src="data/content.js?v=202611241000" defer></script>
+  <script src="assets/js/leaderboard.js?v=202612181200" defer></script>
+</head>
+<body class="leaderboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a href="index.html" class="brand" aria-label="RoboClock home"><img class="brand-wordmark" src="assets/branding/roboclock-logo.svg" alt="RoboClock" width="170" height="35"></a>
+      <div id="nav-links" class="nav-links"><a href="index.html#gallery">Gallery</a><a href="index.html#benchmark">Benchmark</a><a href="index.html#evaluation">Evaluation</a><a href="leaderboard.html" class="current">Leaderboard</a><a href="index.html#insights">Findings</a><a href="index.html#real-robot">Real Robot</a><a href="tasks.html">Tasks</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="wrap back-home"><a class="text-button" href="index.html#leaderboard">← Back to the home page</a></p>
+    <section id="leaderboard" class="section wrap leaderboard-section">
+      <div class="section-heading horizontal"><div><p class="eyebrow">THE FULL BOARD</p><h2>RoboClock Leaderboard</h2></div><p>Scored under latency: the environment clock keeps running while the model thinks. Easy level, all 60 tasks, ranked by overall LTSR.</p></div>
+      <div class="leaderboard-panel">
+        <div class="leaderboard-filters" role="group" aria-label="Filter the leaderboard"><button class="active" data-comparison="all" aria-pressed="true">All</button><button data-comparison="end-to-end" aria-pressed="false">VLA / WAM policies</button><button data-comparison="interfaces" aria-pressed="false">Agent frameworks</button><button data-comparison="vlm" aria-pressed="false">Foundation-model agents</button><button data-comparison="community" aria-pressed="false">Community submissions</button></div>
+        <div class="leaderboard-toolbar">
+          <label class="search leaderboard-search"><input id="board-search" type="search" placeholder="Find a model or organisation…" aria-label="Search the leaderboard"></label>
+        </div>
+        <div class="leaderboard-summary"><span id="board-count" role="status" aria-live="polite"></span><span>Scores in % · Select any metric heading to sort · A/B/C: 19/24/17 tasks</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable RoboClock leaderboard"><table id="board" class="leaderboard-table main-board"><caption class="visually-hidden">RoboClock scores under latency by temporal category. Training and action interfaces differ across groups.</caption><thead id="board-head"></thead><tbody id="board-body"></tbody></table></div>
+        <p id="board-empty" class="empty-state" hidden>No matching entry. Try another name or group.</p>
+        <p class="leaderboard-note"><span id="board-status" role="status" aria-live="polite">Loading community submissions…</span><br>PS (Progress Score): how far the robot gets through the physical milestones. PSR: the physical goal is reached. LTSR: it is reached within every temporal constraint while inference latency is charged to the environment clock. <strong>Paper</strong> rows reproduce manuscript Tables 2, 4 and 5; end-to-end policies have no PS there. <strong>Verified</strong> rows are scored from submitted episodes and reviewed by the maintainers; the tag links to the submission. Training and interfaces differ across groups.</p>
+      </div>
+    </section>
+    <section id="submit" class="section wrap submit-section">
+      <div class="section-heading horizontal"><div><p class="eyebrow">YOUR MODEL BELONGS HERE</p><h2>Put your model on the board</h2></div><p>We would love to see how your policy keeps time. Every result, high or low, helps the community learn what real-time robotics takes.</p></div>
+      <p class="submit-lead">Whether it is a new VLA, a world-action model or an agent built on a foundation model, you are welcome here. RoboClock is hard, so modest numbers are welcome too: the best overall LTSR in the paper is 8.3%. Submitting takes three steps.</p>
+      <ol class="submit-steps">
+        <li><strong>Evaluate.</strong> Run <code>roboclock eval</code> on the Easy level of all 60 tasks with <code>--inference-latency measured --control-delay 0.02</code>, on the held-out test seeds from 1000. Three seeds per task are enough to get on the board; ten make your numbers steadier.</li>
+        <li><strong>Pack.</strong> <code>python pack_submission.py results/my_policy -o submission.zip</code> keeps only the fields that are scored, so the file stays tiny.</li>
+        <li><strong>Say hello.</strong> Open a submission issue, tell us about your method and attach the file. Your scores come back in a comment within about a minute.</li>
+      </ol>
+      <p class="submit-lead">A maintainer then reviews your submission and adds it to this page with a link back to your work. Stuck anywhere along the way? Open an issue and we will gladly help. Thank you for helping robots learn to be on time.</p>
+      <p class="submit-actions"><a class="button primary" href="https://github.com/roboclockai/leaderboard/issues/new?template=submission.yml" rel="noopener">Submit your results</a><a class="button secondary" href="https://github.com/roboclockai/leaderboard#how-to-submit" rel="noopener">Read the submission guide</a></p>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="index.html" aria-label="RoboClock home"><img class="brand-wordmark" src="assets/branding/roboclock-logo.svg" alt="RoboClock" width="150" height="31"></a><p>A Unified Benchmark for Time-Aware Robotic Intelligence</p><a href="#main">Back to top</a></footer>
+</body>
+</html>
