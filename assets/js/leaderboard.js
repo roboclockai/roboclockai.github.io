@@ -38,6 +38,8 @@
       id: String(entry.id), model: entry.method.slice(0, 80), family: String(entry.family || 'Other').slice(0, 40),
       comparison: String(entry.group || 'other'), source: 'submission', detail: String(entry.condition || '').slice(0, 100),
       organisation: String(entry.organisation || '').slice(0, 80), url: httpUrl(entry.url),
+      think: number(entry.realtime && entry.realtime.think_ms && entry.realtime.think_ms.p50),
+      rate: number(entry.realtime && entry.realtime.decisions_per_s),
       seeds: number(entry.seeds), issue: Number.isInteger(entry.issue) ? entry.issue : null, date: String(entry.date || ''),
       scores,
     };
@@ -90,6 +92,12 @@
         model.append(tag);
         const line = [row.organisation, row.detail].filter(Boolean).join(' · ');
         if (line) model.append(el('span', 'submission-detail', line));
+        if (row.think != null) {
+          const timing = el('span', 'submission-detail timing-detail', 'Thinks ' + Math.round(row.think) + ' ms per decision' +
+            (row.rate != null ? ' · ' + row.rate.toFixed(1) + ' decisions/s' : ''));
+          timing.title = 'Median model think time per query and queries per second of simulation time, from the submitted episodes';
+          model.append(timing);
+        }
       } else {
         model.append(el('span', 'source-tag', 'Paper'));
         if (row.detail) model.append(el('span', 'submission-detail', row.detail));

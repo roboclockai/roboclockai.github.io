@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/branding/roboclock-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css?v=202612181400">
   <script src="data/content.js?v=202611241000" defer></script>
-  <script src="assets/js/leaderboard.js?v=202612181200" defer></script>
+  <script src="assets/js/leaderboard.js?v=202612190100" defer></script>
 </head>
 <body class="leaderboard-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
         <div class="leaderboard-summary"><span id="board-count" role="status" aria-live="polite"></span><span>Scores in % · Select any metric heading to sort · A/B/C: 19/24/17 tasks</span></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable RoboClock leaderboard"><table id="board" class="leaderboard-table main-board"><caption class="visually-hidden">RoboClock scores under latency by temporal category. Training and action interfaces differ across groups.</caption><thead id="board-head"></thead><tbody id="board-body"></tbody></table></div>
         <p id="board-empty" class="empty-state" hidden>No matching entry. Try another name or group.</p>
-        <p class="leaderboard-note"><span id="board-status" role="status" aria-live="polite">Loading community submissions…</span><br>PS (Progress Score): how far the robot gets through the physical milestones. PSR: the physical goal is reached. LTSR: it is reached within every temporal constraint while inference latency is charged to the environment clock. <strong>Paper</strong> rows reproduce manuscript Tables 2, 4 and 5; end-to-end policies have no PS there. <strong>Verified</strong> rows are scored from submitted episodes and reviewed by the maintainers; the tag links to the submission. Training and interfaces differ across groups.</p>
+        <p class="leaderboard-note"><span id="board-status" role="status" aria-live="polite">Loading community submissions…</span><br>PS (Progress Score): how far the robot gets through the physical milestones. PSR: the physical goal is reached. LTSR: it is reached within every temporal constraint while inference latency is charged to the environment clock. <strong>Paper</strong> rows reproduce manuscript Tables 2, 4 and 5; end-to-end policies have no PS there. <strong>Verified</strong> rows are scored from submitted episodes and reviewed by the maintainers; the tag links to the submission, which reports how long the model took for each decision. Training and interfaces differ across groups.</p>
       </div>
     </section>
     <section id="submit" class="section wrap submit-section">
